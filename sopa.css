@@ -1,0 +1,248 @@
+/* Sopa de letras MoProSoft */
+
+:root {
+  color-scheme: light dark;
+  --fondo: #DCEBF8;
+  --papel: #FBF8EF;
+  --texto: #1F3A5F;
+  --texto-suave: #3B5170;
+  --amarillo: #FCEBB0;
+  --sol: #F3CF5E;
+  --azul: #A9CBEE;
+  --seleccion: rgba(62, 111, 168, 0.35);
+}
+
+/* colores para cuando el celular o la compu esta en modo oscuro */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #14233a;
+    --papel: #1d3150;
+    --texto: #EAF2FB;
+    --texto-suave: #BFD3EA;
+    --amarillo: #5a4a17;
+    --sol: #E9C24E;
+    --azul: #36598a;
+    --seleccion: rgba(169, 203, 238, 0.4);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 16px/1.55 'Nunito Sans', Arial, sans-serif;
+  overflow-x: clip;
+}
+
+.contenedor {
+  padding: clamp(20px, 4vw, 56px) max(5vw, 16px);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+h1 {
+  font: 600 clamp(30px, 4vw, 46px)/1.05 Fredoka, 'Trebuchet MS', sans-serif;
+  margin: 0 0 6px;
+  text-wrap: balance;
+}
+
+.intro {
+  margin: 0 0 22px;
+  color: var(--texto-suave);
+  max-width: 70ch;
+}
+
+/* dos columnas: tablero y pistas */
+.contenido {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/* ---------- tablero ---------- */
+.tablero {
+  background: var(--papel);
+  border-radius: 28px;
+  padding: clamp(10px, 2vw, 20px);
+  box-shadow: 0 14px 40px rgba(31, 58, 95, 0.12);
+}
+
+.estadisticas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 0 0 14px;
+}
+
+.etiqueta {
+  background: var(--amarillo);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.etiqueta.azul {
+  background: var(--azul);
+}
+
+.envoltorio {
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  position: relative;
+}
+
+.celda {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 clamp(15px, 2.4vw, 26px)/1 Fredoka, 'Trebuchet MS', sans-serif;
+  cursor: pointer;
+  border-radius: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+.celda.activa {
+  background: var(--seleccion);
+}
+
+.celda.ancla {
+  outline: 3px solid var(--sol);
+  outline-offset: -3px;
+}
+
+/* las rayas de marcador que se dibujan sobre las palabras */
+.marcas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+
+button {
+  font: 700 16px 'Nunito Sans', Arial, sans-serif;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 2px solid var(--texto);
+  background: transparent;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+button.principal {
+  background: var(--texto);
+  color: var(--papel);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--sol);
+  outline-offset: 2px;
+}
+
+/* ---------- pistas ---------- */
+.pistas {
+  background: var(--papel);
+  border-radius: 28px;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+
+.pistas h2 {
+  font: 600 26px/1.1 Fredoka, 'Trebuchet MS', sans-serif;
+  margin: 0 0 12px;
+}
+
+ol {
+  margin: 0;
+  padding-left: 28px;
+}
+
+li {
+  margin: 0 0 12px;
+  color: var(--texto-suave);
+}
+
+li .respuesta {
+  display: inline-block;
+  margin-left: 6px;
+  font-weight: 700;
+  color: var(--texto);
+  background: var(--amarillo);
+  border-radius: 8px;
+  padding: 0 8px;
+}
+
+li.hecho {
+  color: var(--texto);
+}
+
+li.hecho .texto {
+  text-decoration: line-through;
+  text-decoration-color: var(--sol);
+  text-decoration-thickness: 3px;
+}
+
+/* mensaje cuando se encuentran las 10 palabras */
+.mensaje {
+  display: none;
+  margin: 0 0 16px;
+  background: var(--amarillo);
+  border-radius: 20px;
+  padding: 14px 18px;
+  font-weight: 700;
+}
+
+.mensaje.mostrar {
+  display: block;
+  animation: aparecer 0.5s ease-out;
+}
+
+@keyframes aparecer {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mensaje.mostrar {
+    animation: none;
+  }
+}
+
+.nota {
+  font-size: 13px;
+  color: var(--texto-suave);
+  margin: 18px 0 0;
+}
+
+/* en celular: tablero arriba y pistas abajo */
+@media (max-width: 820px) {
+  .contenido {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

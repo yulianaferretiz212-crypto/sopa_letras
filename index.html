@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sopa de letras MoProSoft</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;700&display=swap">
+  <link rel="stylesheet" href="sopa.css">
+</head>
+<body>
+  <main class="contenedor">
+    <h1>Sopa de letras: MoProSoft</h1>
+    <p class="intro">Lee cada concepto y encuentra su respuesta en la sopa. Arrastra desde la primera hasta la última letra, o toca la primera y luego la última. Las palabras van en horizontal, vertical o diagonal.</p>
+
+    <div class="contenido">
+      <!-- tablero -->
+      <section class="tablero">
+        <div class="estadisticas">
+          <span class="etiqueta" id="contador">0 de 10 encontradas</span>
+          <span class="etiqueta azul" id="reloj">0:00</span>
+        </div>
+
+        <div class="envoltorio" id="envoltorio">
+          <svg class="marcas" id="marcas"></svg>
+          <div class="cuadricula" id="cuadricula"></div>
+        </div>
+
+        <div class="botones">
+          <button class="principal" id="reiniciar" type="button">Reiniciar</button>
+        </div>
+      </section>
+
+      <!-- pistas -->
+      <section class="pistas">
+        <div class="mensaje" id="mensaje"></div>
+        <h2>Conceptos</h2>
+        <ol id="lista"></ol>
+        <p class="nota">Tema 4.3 · Calidad en los Sistemas de Información · TecNM Rioverde</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="sopa.js"></script>
+</body>
+</html>
